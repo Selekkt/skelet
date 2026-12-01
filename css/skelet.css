@@ -66,7 +66,7 @@
     --buttonBg: var(--primary);
     --buttonBgHover: hsl(from var(--primary) h s 60%);
     --buttonColor: #FFF;
-    --buttonColorHover: var(--buttonColor);
+    /* --buttonColorHover: optional; unset means hover keeps each button's own --buttonColor */
 
     --buttonBorderColor: transparent;
     --buttonBorderHover: transparent;
@@ -584,7 +584,7 @@ x-stack {
     /* Hover state */
     &:where(:hover,:focus-visible) { 
         background: var(--buttonBgHover); 
-        color: var(--buttonColorHover); 
+        color: var(--buttonColorHover, var(--buttonColor)); 
         border-color: var(--buttonBorderHover); 
         text-decoration: var(--buttonDecorationHover); 
         box-shadow: var(--buttonShadowHover)
@@ -621,12 +621,12 @@ x-stack {
 
     /* style */
     &.is-unset { all: unset }
-    &.is-link { --buttonBg: transparent; --buttonBgHover: transparent; --buttonColor: currentColor; --buttonPadding: 0; --buttonMargin: 0; --buttonWeight: var(--fontWeight); --buttonSize: inherit; --buttonBorderWidth: 0; --buttonShadow: none }
+    &.is-link { --buttonBg: transparent; --buttonBgHover: transparent; --buttonColor: currentColor; --buttonColorHover: currentColor; --buttonPadding: 0; --buttonMargin: 0; --buttonWeight: var(--fontWeight); --buttonSize: inherit; --buttonBorderWidth: 0; --buttonShadow: none }
     &.is-blank { background: transparent; --buttonBgHover: transparent; --buttonBorderColor: transparent; --buttonBorderHover: var(--buttonBorderColor); --buttonColor: currentColor; --buttonColorHover: currentColor; --buttonShadow: none }
     &.is-custom { --buttonBg: transparent; --buttonBgHover: transparent; --buttonBorderColor: transparent; --buttonBorderHover: transparent; --buttonColor: currentColor; --buttonColorHover: currentColor; --buttonShadow: none }
     &.is-outline {
-        background: transparent; --buttonColor: var(--buttonBg); --buttonBorderColor: var(--buttonBg); --buttonShadow: none;
-        &:where(:hover,:focus-visible) { background: var(--buttonBg); --buttonColor: var(--buttonColorHover) }
+        background: transparent; color: var(--buttonBg); --buttonBorderColor: var(--buttonBg); --buttonShadow: none;
+        &:where(:hover,:focus-visible) { background: var(--buttonBg); color: var(--buttonColorHover, var(--buttonColor)) }
     }
 
     /* Loading state */
@@ -634,7 +634,7 @@ x-stack {
         &:after {
             content: "";
             animation: loading 500ms infinite linear;
-            border: 2px solid var(--buttonColor);
+            border: 2px solid currentColor;
             border-radius: 100%;
             border-inline-start-color: transparent;
             border-block-start-color: transparent;
@@ -919,7 +919,7 @@ input[type="checkbox"][role="switch"] {
     --tokenBorderColor: var(--buttonBorderColor);
 
     --tokenBgHover: var(--buttonBgHover);
-    --tokenColorHover: var(--buttonColorHover);
+    --tokenColorHover: var(--buttonColorHover, var(--buttonColor));
     --tokenBorderHover: var(--buttonBorderHover);
 
     --tokenBgActive: var(--buttonColor);

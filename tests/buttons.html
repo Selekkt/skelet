@@ -251,6 +251,10 @@ x-stack.my-style:focus-within { background: var(--inputBg); border-color: var(--
 <a href="" class="button disabled">a.button.disabled</a>
 <a href="" class="button is-loading is-green">is-loading is-outline is-small</a>
 <a href="">Simple link</a>
+<hr>
+<!-- Hover/focus text must follow each button's own --buttonColor (it used to fall back to the root #FFF), in light and dark -->
+<p style="color: var(--colorSuccess)"><button class="is-link" id="isLinkHover">button is-link inside coloured text</button></p>
+<button id="ownColorHover" style="--buttonBg: var(--yellow); --buttonColor: var(--black)">own --buttonColor: stays black on hover</button>
 </div>
 </body>
 </html>
